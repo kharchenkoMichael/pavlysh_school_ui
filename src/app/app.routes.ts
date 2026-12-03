@@ -12,6 +12,7 @@ import { PsychologicalHelpComponent } from './pages/psychological-help/psycholog
 import { AntiBullyingComponent } from './pages/anti-bullying/anti-bullying.component';
 import { InternetSafetyComponent } from './pages/internet-safety/internet-safety.component';
 import { AntiNicotineComponent } from './pages/anti-nicotine/anti-nicotine.component';
+import { SchoolbotComponent } from './pages/schoolbot/schoolbot.component';
 import { RegistrationOpenComponent } from './pages/registration-open/registration-open.component';
 import { NewsDetailComponent } from './pages/news-detail/news-detail.component';
 import { NewsPageComponent } from './pages/news-page/news-page.component';
@@ -121,6 +122,15 @@ export const routes: Routes = [
     data: {
       title: 'Тютюнові компанії полюють на дітей – Павлиська школа',
       description: 'Матеріали соціальної кампанії про захист дітей і молоді від тютюнових та нікотинових виробів.'
+    }
+  },
+  {
+    // Без пункту меню — лише за прямим посиланням.
+    path: 'schoolbot',
+    component: SchoolbotComponent,
+    data: {
+      title: 'SchoolBot — ШІ-помічник для вчителя й учнів – Павлиська школа',
+      description: 'Авторська розробка вчителя інформатики Михайла Харченка: перевірка робіт у Google Classroom і помічник для учнів, який не дає готових відповідей.'
     }
   },
   {

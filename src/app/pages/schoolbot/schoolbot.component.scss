@@ -1,0 +1,134 @@
+@use "../../../assets/styles/variables" as *;
+@use "../../../assets/styles/page" as *;
+
+.schoolbot {
+  @include page-root(1100px);
+
+  h1 {
+    @include page-title;
+  }
+
+  .lead {
+    margin: 0 0 20px;
+    font-size: 1.1rem;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 0 0 6px;
+
+    .stat {
+      @include page-card;
+      margin: 0;
+      text-align: center;
+
+      strong {
+        display: block;
+        color: $primary-color;
+        font-size: clamp(1.6rem, 4vw, 2.2rem);
+        line-height: 1.2;
+      }
+
+      span {
+        color: $muted-text-color;
+        font-size: 0.95rem;
+      }
+    }
+  }
+
+  .stats-note {
+    margin: 0 0 20px;
+    color: $muted-text-color;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .info-card {
+    @include page-card;
+    @include card-text;
+
+    h2 {
+      @include card-heading;
+    }
+
+    code {
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: $background-color;
+      font-size: 0.95em;
+    }
+
+    .note {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .shot {
+    margin: 0;
+
+    img {
+      width: 100%;
+      height: auto;
+      margin: 0 0 8px;
+      border: 1px solid $border-color;
+      border-radius: 10px;
+    }
+
+    figcaption {
+      color: $muted-text-color;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+  }
+
+  // Посилання в картках card-text фарбує в зелений — для кнопки повертаємо білий текст.
+  .info-card a.download {
+    @include pill-button;
+    color: $text-color;
+    text-decoration: none;
+
+    &:hover {
+      color: $text-color;
+    }
+  }
+
+  .tech {
+    margin: 0 0 20px;
+    color: $muted-text-color;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  @media (max-width: 800px) {
+    .stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .split,
+    .pair {
+      grid-template-columns: 1fr;
+    }
+
+    .shot.narrow {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+  }
+}
