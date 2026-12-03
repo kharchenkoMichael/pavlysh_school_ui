@@ -80,6 +80,14 @@
     gap: 16px;
   }
 
+  // Два вузькі знімки бічної панелі поруч — у ширину панелі, щоб не були завеликими.
+  .pair.panels {
+    grid-template-columns: repeat(2, minmax(0, 320px));
+    justify-content: center;
+    align-items: start;
+    gap: 24px;
+  }
+
   .shot {
     margin: 0;
 
@@ -124,6 +132,10 @@
     .split,
     .pair {
       grid-template-columns: 1fr;
+    }
+
+    .pair.panels {
+      grid-template-columns: minmax(0, 360px);
     }
 
     .shot.narrow {
